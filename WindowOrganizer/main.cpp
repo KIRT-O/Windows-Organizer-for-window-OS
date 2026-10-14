@@ -1,9 +1,14 @@
 #include <iostream>
 #include <vector>
 #include <string>
+
+#ifdef _WIN32   // check if the Operating system is windows
 #include <windows.h>
 
+#pragma comment(linker, "/SUBSYSTEM:windows /ENTRY:mainCRTStartup")
+
 using namespace std;
+
 
 struct WindowConfig {
     wstring partialName;
@@ -55,16 +60,19 @@ int main() {
     //{L"Chrome", 1920, -778, 1080, 936},
     //{L"Discord", 1920, -778, 1080, 936},
     vector<WindowConfig> myLayout = {
-        {L"Brave", 1913, 158, 1094, 943},
-        {L"Steam", 1920, -778, 1080, 936},
-        {L"Discord", 1920, -778, 1080, 936},
-        {L"Spotify", 1913, 158, 1094, 943},
-        {L"Microsoft Store", 1913, 158, 1094, 943},
-        {L"Wallpaper", 1913, 158, 1094, 943},
-        {L"Settings", 1913, 158, 1094, 943},
-        {L"File Explorer", 1913, 158, 1094, 943},
-        {L"Free Download Manager", 1913, 158, 1094, 943},
-        {L"Telegram", 1913, 158, 1094, 943}
+        {L"Steam", 1920, -753, 1080, 929},
+        {L"Settings", 1920, -753, 1080, 929},
+        {L"Discord", 1920, -753, 1080, 929},
+        {L"Obsidian", 1920, -753, 1080, 929},
+        {L"Telegram", 1913, 158, 1094, 929},
+        {L"Spotify", 1920, 176, 1080, 930},
+        {L"Brave", 1920, 176, 1080, 930},
+        {L"Helium", 1920, 176, 1080, 930},
+        {L"Opera", 1920, 176, 1080, 930},
+        {L"Microsoft Store", 1920, 176, 1080, 930},
+        {L"Wallpaper", 1920, 176, 1080, 930},
+        {L"File Explorer", 1920, 176, 1080, 930},
+        {L"Free Download Manager", 1920, 176, 1080, 930}
     };
 
 
@@ -85,3 +93,12 @@ int main() {
 
     return 0;
 }
+
+#else
+
+int main() {
+	std::cerr << "This program works on Windows only.\n";
+	return 1;
+}
+
+#endif
